@@ -24,8 +24,8 @@ Equipo 1 · Seminario DSC409 · Doctorado en Sistemas Computacionales, Universid
 **Local (Linux, macOS o Windows con Python 3.13):**
 
 ```bash
-git clone https://github.com/p3drorivas/DSC409-aerogeneradores_P3
-cd DSC409-aerogeneradores_P3
+git clone https://github.com/Lucecitaxd/DSC409-aerogeneradores-P3
+cd DSC409-aerogeneradores-P3
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt                       # sin GPU: tensorflow-cpu==2.22.0
 cd notebooks
@@ -33,7 +33,7 @@ jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
   03_artefacto_v3.0.ipynb --output-dir ../results --output 03_artefacto_v3.0_ejecutado.ipynb
 ```
 
-**Google Colab:** subir `notebooks/03_artefacto_v3.0.ipynb`, elegir entorno (CPU o T4 GPU) y *Ejecutar todas*. Si no encuentra los archivos del repo, lo clona en `/content`. Los resultados quedan en `/content/DSC409-aerogeneradores_P3/results/`.
+**Google Colab:** [abrir el notebook en Colab](https://colab.research.google.com/github/Lucecitaxd/DSC409-aerogeneradores-P3/blob/main/notebooks/03_artefacto_v3.0.ipynb) (el repo debe ser público), elegir entorno (CPU o T4 GPU) y *Ejecutar todas*. El notebook clona el repo en `/content` para leer la configuración y la partición. Los resultados quedan en `/content/DSC409-aerogeneradores-P3/results/` (carpeta *Archivos* a la izquierda). Colab usa sus propias versiones de las librerías; quedan anotadas en `entorno_P3.json`.
 
 Tiempo: unos 21 minutos en CPU de 4 núcleos. `MODO_DEMO = True` (primera celda) corre una semilla para una demostración en vivo y guarda en `results_demo/`.
 

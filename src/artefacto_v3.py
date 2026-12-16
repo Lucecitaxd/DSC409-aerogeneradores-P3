@@ -2,7 +2,9 @@
 # # DSC409 · P3 · Artefacto reproducible v3.0
 # ## Cascada de tres redes frente a red única para clasificar fallas en palas de aerogenerador: validación en la prueba reservada
 #
-# Repositorio: https://github.com/p3drorivas/DSC409-aerogeneradores_P3
+# Repositorio: https://github.com/Lucecitaxd/DSC409-aerogeneradores-P3
+#
+# [Abrir en Google Colab](https://colab.research.google.com/github/Lucecitaxd/DSC409-aerogeneradores-P3/blob/main/notebooks/03_artefacto_v3.0.ipynb) (el repo debe ser público)
 #
 # **Qué hace.** Toma la PoC v2.0 de P2 **sin cambiar modelos ni entrenamiento** y evalúa por primera vez las tres condiciones en la **partición de prueba reservada** (184 recortes), con la configuración congelada en `docs/configuracion_congelada_P3.json`.
 #
@@ -14,7 +16,7 @@
 #
 # **Candados.** El notebook se detiene si la huella SHA-256 de la configuración o de la partición no coincide, o si los datos regenerados no tienen las etiquetas de la partición.
 #
-# **Cómo ejecutarlo.** Local: `pip install -r requirements.txt` y luego *Run all* (o `jupyter nbconvert --to notebook --execute notebooks/03_artefacto_v3.0.ipynb`). Google Colab: subir el notebook y *Ejecutar todas*; si no encuentra los archivos del repo, lo clona solo. CPU de 4 núcleos: unos 30 a 45 minutos; GPU: menos.
+# **Cómo ejecutarlo.** Local: `pip install -r requirements.txt` y luego *Run all* (o `jupyter nbconvert --to notebook --execute notebooks/03_artefacto_v3.0.ipynb`). Google Colab: abrirlo con el enlace de arriba y *Ejecutar todas*; si no encuentra los archivos del repo, lo clona solo. CPU de 4 núcleos: unos 30 a 45 minutos; GPU: menos.
 #
 # `MODO_DEMO = True` corre una sola semilla para mostrarlo en vivo (no sirve para el contraste).
 
@@ -40,12 +42,14 @@ tf.get_logger().setLevel(logging.ERROR)
 HASH_CONFIG = "73f07b7d36ab382638e76693e74544cb3d969da82da05cdc48ff0d37056b0747"   # docs/configuracion_congelada_P3.json
 HASH_SPLITS = "712d7574697693a6ecd6d89c24ee2d5b012b0221af278741283dc54770776ebe"   # data/splits_P2.csv (partición de P2)
 
+URL_REPO = "https://github.com/Lucecitaxd/DSC409-aerogeneradores-P3"
+
 def raiz_repo():
-    for p in [Path.cwd(), Path.cwd().parent, Path("/content/DSC409-aerogeneradores_P3")]:
+    for p in [Path.cwd(), Path.cwd().parent, Path("/content/DSC409-aerogeneradores-P3")]:
         if (p / "docs" / "configuracion_congelada_P3.json").exists():
             return p
-    destino = Path("/content/DSC409-aerogeneradores_P3") if Path("/content").exists() else Path.cwd() / "DSC409-aerogeneradores_P3"
-    subprocess.run(["git", "clone", "-q", "https://github.com/p3drorivas/DSC409-aerogeneradores_P3", str(destino)], check=True)
+    destino = Path("/content/DSC409-aerogeneradores-P3") if Path("/content").exists() else Path.cwd() / "DSC409-aerogeneradores-P3"
+    subprocess.run(["git", "clone", "-q", URL_REPO, str(destino)], check=True)
     return destino
 
 RAIZ = raiz_repo()

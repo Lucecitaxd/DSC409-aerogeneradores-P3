@@ -17,7 +17,8 @@ Equipo 1 · Seminario DSC409 · Doctorado en Sistemas Computacionales, Universid
 | `docs/informe_validacion_P3.md` | Informe de validación |
 | `docs/registro_reproduccion_P3.md` | Registro de reproducción (Anexo C), con la columna para la reproducción independiente |
 | `docs/registro_cambios.md` | Historia v1.0 → v3.0 y nota sobre la reconstrucción |
-| `results/` | Ejecución del equipo: notebook ejecutado, CSV y figuras |
+| `results/` | Carpeta de salida del notebook para la ejecución del equipo (vacía en el repo hasta que el equipo corra) |
+| `results_referencia_claude/` | Corrida de prueba hecha por Claude el 16 dic 2026, solo como referencia (ver su `LEEME_referencia.md`) |
 
 ## Cómo ejecutarlo
 
@@ -39,7 +40,7 @@ Tiempo: unos 21 minutos en CPU de 4 núcleos. `MODO_DEMO = True` (primera celda)
 
 **Qué debe verse.** El notebook se detiene si la huella de la configuración (`73f07b7d…`) o de la partición (`712d7574…`) no coincide, si las etiquetas regeneradas no son las de la partición o si los parámetros de las redes cambian. Al final imprime `entorno_P3.json` con la huella de los píxeles (`9fe8a3be…`) y 50 registros de bitácora. En el mismo entorno el resultado se repite exactamente; en otro hardware cambian los valores por semilla (ver el informe).
 
-## Resultados de la ejecución del equipo (prueba reservada, 10 semillas)
+## Resultados de referencia (corrida de prueba de Claude, 10 semillas; no son los del equipo)
 
 | | C1 · Cascada | C2 · Red única | C3 · Cascada con LVQ |
 |---|---|---|---|
@@ -49,7 +50,7 @@ Tiempo: unos 21 minutos en CPU de 4 núcleos. `MODO_DEMO = True` (primera celda)
 - **H2** (C3 − C1): −0.023, IC 95 % [−0.042, −0.004], p = 0.025 (Holm 0.049), dz = −0.85 → se rechaza H0: C3 es peor que C1.
 - La red 1 colapsó en las semillas 0, 1 y 3; la red única, en las semillas 1 y 4.
 
-Detalle en `docs/informe_validacion_P3.md`. Esta es la ejecución del equipo; la reproducción independiente se registra aparte en `docs/registro_reproduccion_P3.md`.
+Detalle en `docs/informe_validacion_P3.md`. Estas cifras son de la corrida de referencia; la ejecución del equipo y la reproducción independiente se registran en `docs/registro_reproduccion_P3.md`.
 
 ## Datos, IA y autoría
 

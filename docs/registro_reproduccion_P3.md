@@ -17,9 +17,9 @@ La reproducción es exitosa si: (1) coinciden exactamente las huellas de configu
 | Dependencias | `python -m venv` + `pip install` de `requirements.txt` | Las que trae Colab; no se instaló `requirements.txt` |
 | Pasos | 1) clonar el repo; 2) `pip install -r requirements.txt`; 3) `cd notebooks && jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 03_artefacto_v3.0.ipynb --output-dir ../results --output 03_artefacto_v3.0_ejecutado.ipynb` | Clonar el repo en `/content`; `cd notebooks`; `jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 03_artefacto_v3.0.ipynb --output-dir ../results_lucy --output 03_artefacto_v3.0_ejecutado.ipynb`; descargar los resultados (ver `results_reproduccion_lucy/`) |
 | Semillas | 0 a 9 | 0 a 9 (registrado en su `entorno_P3.json`) |
-| Huella de configuración | `73f07b7d36ab382638e76693e74544cb3d969da82da05cdc48ff0d37056b0747` | ______ |
-| Huella de partición | `712d7574697693a6ecd6d89c24ee2d5b012b0221af278741283dc54770776ebe` | ______ |
-| Huella de píxeles | `9fe8a3beb64b367dce8db724c79e92559f11c1645d7009e028ea41d6fc87deb9` | ______ |
+| Huella de configuración | `73f07b7d36ab382638e76693e74544cb3d969da82da05cdc48ff0d37056b0747` | `73f07b7d…` (coincide) |
+| Huella de partición | `712d7574697693a6ecd6d89c24ee2d5b012b0221af278741283dc54770776ebe` | `712d7574…` (coincide) |
+| Huella de píxeles | `9fe8a3beb64b367dce8db724c79e92559f11c1645d7009e028ea41d6fc87deb9` | `9fe8a3be…` (coincide) |
 | Parámetros | red 1: 3 705 921; redes 2 y 3: 3 706 051; red única: 3 706 506; LVQ: 576 | Coinciden: red 1 3 705 921; redes 2 y 3 3 706 051; red única 3 706 506 (C1 11 118 023 y C3 7 412 548 en total de cascada) |
 | Registros de la bitácora | 50 | 50 (criterio cumplido) |
 | Tiempo total | 21.5 min | 11.0 min (GPU) |
